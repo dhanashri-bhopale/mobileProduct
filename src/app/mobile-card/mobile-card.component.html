@@ -1,0 +1,78 @@
+<div class="row">
+  <div class="col-12">
+    <div class="card mb-4 mobile-product"
+    >
+      <div class="card-body"
+    [ngClass]="{
+      notAvailable : !mobile.isAvailable
+    }">
+        <div class="row">
+          <div class="col-md-3">
+            <div class="img-container">
+              <!-- <img [src]="mobile.image || 'https://placehold.net/400x400.png'" class="img-fluid" alt=""> -->
+              <img
+                [src]="mobile.image"
+                *ngIf="mobile.image; else noImg"
+                class="img-fluid"
+                alt=""
+              />
+
+              <ng-template #noImg>
+                <p class="noImgText">No Image!!!</p>
+              </ng-template>
+            </div>
+          </div>
+          <div class="col-md-7">
+            <h1>
+                {{ mobile.name }}
+                <small class="badge"
+                [ngClass]="{
+                    'badge-success' : mobile.rating >= 4,
+                    'badge-warning' : mobile.rating >= 2 && mobile.rating < 4,
+                    'badge-danger' : mobile.rating <2
+                }"
+                >{{mobile.rating}}</small>
+            </h1>
+            
+            <h4 class="text-muted">Features</h4>
+
+            <ul class="list-group list-group-flush">
+                <li *ngFor="let f of mobile.features" class="list-group-item">{{f}}</li>
+            </ul>
+            
+          </div>
+          <div class="col-md-2">
+            <h4>
+                {{(mobile.price - mobile.price * .15) | currency }}
+                  <br>
+                <small>
+                    <del>
+                        {{mobile.price | currency }}
+                    </del>
+                </small>
+            </h4>
+
+            <strong class="text-danger"  *ngIf="mobile.noOfItems<=10">
+              Hurry Up!!! <br> only {{mobile.noOfItems}} left
+            </strong>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-end">
+          <button 
+          (click)="onClick()"
+          class="mr-3" 
+          [disabled]="count >= 2"
+          mat-raised-button color="accent">Add to Cart</button>
+          <button 
+          (click)="onBuy()"
+          mat-raised-button color="warn">Buy Now</button>
+        </div>
+      </div>
+
+      <strong class="available text-danger" *ngIf="!mobile.isAvailable">
+        Product is not Available
+      </strong>
+    </div>
+  </div>
+</div>

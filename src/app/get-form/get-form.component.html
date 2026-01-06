@@ -1,0 +1,18 @@
+<div class="d-flex justify-content-between align-items-center">
+    <strong>Login or SignUp</strong>
+    <mat-icon 
+    (click)="onClose()"
+    class="close"
+    aria-hidden="false" fontIcon="close"></mat-icon>
+</div>
+<hr>
+<form #signUpForm="ngForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+        <label for="email">Email / Contact no.</label>
+        <input required type="text" ngModel name="email/contact" #email="ngModel" class="form-control">
+
+        <strong *ngIf="email.touched && email.hasError('required')" class="text-danger">email / contact no. is an required field</strong>
+    </div>
+
+    <button type="submit" class="btn-block" mat-raised-button color="warn">Continue</button>
+</form>
